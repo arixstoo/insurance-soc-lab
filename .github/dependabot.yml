@@ -4,6 +4,10 @@ updates:
     directory: /
     schedule: { interval: monthly }
     commit-message: { prefix: "ci" }
+    # init and analyze must share one version, or the CodeQL job fails
+    groups:
+      codeql-action:
+        patterns: ["github/codeql-action/*"]
 
   - package-ecosystem: pip
     directories: [/simulator, /detection, /]  # / = requirements-docs.txt
